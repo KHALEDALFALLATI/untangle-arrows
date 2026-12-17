@@ -1,0 +1,14 @@
+# فك السهم | Untangle Arrows
+
+> لعبة ألغاز عربية لأندرويد تعتمد على التفكير والتركيز والذكاء. يفك اللاعب تشابك الأسهم ويكتشف المسارات الصحيحة عبر مراحل مليئة بالتحديات.
+
+## Official links
+- Website: https://khaledalfallati.github.io/untangle-arrows/
+- Android APK download: https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk
+- Official Telegram channel: https://t.me/UntangleArrows
+
+## Facts
+- Platform: Android only
+- Language: Arabic
+- Genre: Puzzle / logic game
+- Developer: Khaled Alfallati

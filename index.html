@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="فك السهم | Untangle Arrows — لعبة ألغاز عربية ممتعة تعتمد على التفكير والتركيز والذكاء. فك تشابك الأسهم واكتشف المسارات الصحيحة وتحدى نفسك في مراحل مليئة بالتحديات. متاحة لأندرويد." />
+<meta name="theme-color" content="#070b16" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="فك السهم | Untangle Arrows 🏹" />
+<meta property="og:description" content="لعبة ألغاز عربية ممتعة تعتمد على التفكير والتركيز والذكاء. فك تشابك الأسهم واكتشف المسارات الصحيحة." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:," />
+<title>فك السهم | Untangle Arrows 🏹</title>
+<link rel="canonical" href="https://khaledalfallati.github.io/untangle-arrows/">
+<meta property="og:url" content="https://khaledalfallati.github.io/untangle-arrows/">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1120; --panel:#101830; --panel2:#141e3d;
+    --line:rgba(148,184,255,.16); --text:#f2f6ff; --muted:#a7b4d4;
+    --cyan:#22d3ee; --cyan2:#0ea5e9; --violet:#8b5cf6; --amber:#fbbf24;
+    --green:#34d399; --radius:20px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.75; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .latin{font-family:"Rubik","Cairo",sans-serif; direction:ltr; unicode-bidi:embed}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+  /* خلفية */
+  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(700px 420px at 85% -5%,rgba(34,211,238,.16),transparent 60%),
+    radial-gradient(760px 480px at 8% 12%,rgba(139,92,246,.18),transparent 60%),
+    radial-gradient(600px 500px at 50% 105%,rgba(14,165,233,.10),transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);}
+  .bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(148,184,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);}
+
+  /* شريط علوي */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;text-decoration:none;min-height:44px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 8px 22px rgba(34,211,238,.35)}
+  .nav-links{display:flex;gap:4px;margin-inline-start:auto}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem;padding:10px 14px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(148,184,255,.08)}
+
+  /* أزرار */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+    font-weight:800;font-size:1.05rem;border-radius:16px;padding:15px 30px;min-height:56px;border:1px solid transparent;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer;text-align:center}
+  .btn svg{flex:none}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{color:#04121c;background:linear-gradient(135deg,#67e8f9,var(--cyan) 45%,var(--cyan2));
+    box-shadow:0 14px 34px rgba(34,211,238,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(34,211,238,.45)}
+  .btn-telegram{color:#fff;background:linear-gradient(135deg,#38bdf8,#229ed9 55%,#1b7fb8);
+    box-shadow:0 14px 34px rgba(34,158,217,.32)}
+  .btn-telegram:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(34,158,217,.42)}
+  .btn-ghost{color:var(--text);background:rgba(148,184,255,.07);border-color:var(--line)}
+  .btn-ghost:hover{background:rgba(148,184,255,.13);transform:translateY(-2px)}
+  .btn-sm{padding:10px 20px;min-height:44px;font-size:.95rem;border-radius:13px}
+
+  /* البطل */
+  .hero{padding:64px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:#a5f3fc;
+    background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:6px 16px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  h1{font-size:clamp(2.5rem,6.2vw,4.3rem);line-height:1.2;font-weight:900;margin:20px 0 6px}
+  h1 .grad{background:linear-gradient(90deg,var(--cyan),#a78bfa,var(--amber));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-en{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:700;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+  .lead{font-size:clamp(1.05rem,2vw,1.22rem);color:#cfdaf5;margin:0 0 30px;max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .cta-note{margin:16px 0 0;color:var(--muted);font-size:.92rem;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+  .chips li{font-weight:700;font-size:.92rem;color:#dbe7ff;background:rgba(16,24,48,.75);
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+
+  /* لوحة التجربة */
+  .demo{background:linear-gradient(165deg,var(--panel2),var(--panel) 60%);border:1px solid var(--line);
+    border-radius:28px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .demo::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(103,232,249,.7),transparent)}
+  .demo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .demo-head h2{font-size:1.25rem;font-weight:900;margin:0}
+  .demo-head .pill{margin-inline-start:auto;font-size:.85rem;font-weight:800;color:#fde68a;
+    background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);padding:3px 13px;border-radius:999px}
+  .demo p.hint{color:var(--muted);margin:0 0 14px;font-size:.97rem;font-weight:600}
+  .board{position:relative;border-radius:20px;background:
+      radial-gradient(420px 260px at 50% 0%,rgba(34,211,238,.10),transparent 65%),#0a1022;
+    border:1px solid rgba(148,184,255,.12);padding:10px}
+  .board svg{width:100%;height:auto}
+  .arrow{cursor:pointer;transition:opacity .45s ease,transform .55s cubic-bezier(.5,-0.1,.3,1)}
+  .arrow .shaft{fill:none;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+  .arrow .head{stroke:none}
+  .arrow:hover{filter:brightness(1.25)}
+  .arrow:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:8px}
+  .arrow.free{opacity:0;pointer-events:none}
+  .arrow.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}55%{transform:translateX(-6px)}80%{transform:translateX(3px)}}
+  .demo-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .progress{flex:1;min-width:150px}
+  .progress .bar{height:10px;border-radius:99px;background:rgba(148,184,255,.14);overflow:hidden}
+  .progress .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));
+    transition:width .5s ease}
+  .progress .lbl{font-size:.88rem;font-weight:700;color:var(--muted);margin-top:6px}
+  .demo-msg{min-height:1.9em;font-weight:800;color:#a5f3fc;margin:10px 2px 0}
+  .demo-msg.win{color:#6ee7b7}
+
+  /* أقسام */
+  section{padding:56px 0 8px}
+  .sec-head{max-width:42em;margin-bottom:32px}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:900;margin:0 0 8px;line-height:1.35}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:linear-gradient(170deg,rgba(20,30,61,.85),rgba(16,24,48,.85));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;
+    transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.45)}
+  .card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}
+  .ic-c{background:rgba(34,211,238,.14);color:var(--cyan)}
+  .ic-v{background:rgba(139,92,246,.16);color:#c4b5fd}
+  .ic-a{background:rgba(251,191,36,.14);color:var(--amber)}
+  .ic-g{background:rgba(52,211,153,.14);color:var(--green)}
+  .card h3{margin:0 0 8px;font-size:1.18rem;font-weight:800}
+  .card p{margin:0;color:var(--muted);font-size:.98rem}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+  .step{background:rgba(16,24,48,.6);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative}
+  .step .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;
+    color:#04121c;background:linear-gradient(135deg,#67e8f9,var(--cyan2));margin-bottom:14px;
+    box-shadow:0 10px 24px rgba(34,211,238,.3)}
+  .step h3{margin:0 0 8px;font-size:1.15rem;font-weight:800}
+  .step p{margin:0;color:var(--muted);font-size:.98rem}
+
+  /* التحميل / تليجرام */
+  .cta-panel{border-radius:30px;padding:clamp(30px,5vw,52px);text-align:center;position:relative;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow)}
+  .cta-download{background:
+    radial-gradient(560px 300px at 50% -10%,rgba(34,211,238,.22),transparent 65%),
+    linear-gradient(165deg,#16224a,#0d1530 70%)}
+  .cta-telegram{background:
+    radial-gradient(560px 300px at 50% -10%,rgba(56,189,248,.20),transparent 65%),
+    linear-gradient(165deg,#10263f,#0b1626 70%)}
+  .cta-panel h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;margin:0 0 12px;line-height:1.35}
+  .cta-panel p{color:#c3d2f2;max-width:36em;margin:0 auto 28px;font-size:1.08rem}
+  .cta-panel .btn{font-size:1.15rem;padding:17px 42px}
+  .install-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:30px auto 0;padding:0;list-style:none;
+    color:var(--muted);font-weight:700;font-size:.95rem}
+  .install-steps li{display:flex;align-items:center;gap:8px}
+  .install-steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:rgba(34,211,238,.15);color:#a5f3fc;font-size:.85rem;font-weight:900}
+
+  footer{margin-top:72px;border-top:1px solid var(--line);background:rgba(7,11,22,.6)}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding:30px 0 38px}
+  .foot .brand{font-size:1rem}
+  .foot nav{display:flex;gap:4px;flex-wrap:wrap}
+  .foot nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.94rem;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
+  .foot nav a:hover{color:var(--text)}
+  .foot .copy{margin-inline-start:auto;color:var(--muted);font-size:.9rem;font-weight:600}
+
+  /* زر تحميل ثابت للجوال */
+  .sticky-cta{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,transparent,rgba(7,11,22,.92) 30%);
+    transform:translateY(120%);transition:transform .35s ease}
+  .sticky-cta.show{transform:translateY(0)}
+  .sticky-cta .btn{width:100%}
+
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .nav-links a{padding:10px 9px}
+  }
+  @media (max-width:640px){
+    .hero{padding:40px 0 16px}
+    section{padding:44px 0 4px}
+    .cards{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .cta-row .btn{flex:1 1 100%}
+    .nav-links{display:none}
+    .sticky-cta{display:block}
+    body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .foot .copy{margin-inline-start:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="فك السهم — الرئيسية">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M10 4h10v10"/></svg>
+      </span>
+      فك السهم
+    </a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#features">المميزات</a>
+      <a href="#how">طريقة اللعب</a>
+      <a href="#telegram">المجتمع</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" style="margin-inline-start:auto" href="https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg>
+      حمّل اللعبة
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- البطل -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><span class="dot" aria-hidden="true"></span> Android Only 📱</span>
+        <h1>فك <span class="grad">السهم</span> 🏹</h1>
+        <p class="hero-en latin">Untangle Arrows</p>
+        <p class="lead">لعبة ألغاز عربية ممتعة تعتمد على التفكير والتركيز والذكاء. فك تشابك الأسهم واكتشف المسارات الصحيحة وتحدى نفسك في مراحل مليئة بالتحديات.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg>
+            تحميل اللعبة APK
+          </a>
+          <a class="btn btn-telegram" href="https://t.me/UntangleArrows" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.66 12.7 1.85 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.03 2Z"/></svg>
+            انضم لقناة تليجرام
+          </a>
+        </div>
+        <p class="cta-note">تحميل مباشر لملف APK على أجهزة أندرويد — بدون متجر.</p>
+        <ul class="chips">
+          <li>🧠 تفكير وذكاء</li>
+          <li>🎯 تركيز عالٍ</li>
+          <li>🏹 مسارات متشابكة</li>
+          <li>🔥 تحديات متصاعدة</li>
+        </ul>
+      </div>
+
+      <!-- تجربة تفاعلية مصغّرة -->
+      <div class="demo" aria-label="تجربة مصغرة من اللعبة">
+        <div class="demo-head">
+          <h2>جرّب بنفسك الآن</h2>
+          <span class="pill">لغز مصغّر</span>
+        </div>
+        <p class="hint">اضغط السهم الذي طريقه خالٍ ليتحرر. ترتيب خاطئ؟ لن يتحرك. حرّر الأسهم الخمسة كلها!</p>
+        <div class="board">
+          <svg id="board" viewBox="0 0 400 300" role="group" aria-label="لوحة أسهم متشابكة قابلة للضغط">
+            <!-- سهم بنفسجي: يخرج لليسار -->
+            <g class="arrow" data-order="4" data-dx="-460" data-dy="0" tabindex="0" role="button" aria-label="سهم بنفسجي">
+              <path class="shaft" stroke="#a78bfa" d="M330 60 H150 Q120 60 120 90 V120 Q120 150 90 150 H44"/>
+              <polygon class="head" fill="#a78bfa" points="18,150 46,136 46,164"/>
+            </g>
+            <!-- سهم سماوي: يخرج لليمين -->
+            <g class="arrow" data-order="2" data-dx="460" data-dy="0" tabindex="0" role="button" aria-label="سهم سماوي">
+              <path class="shaft" stroke="#22d3ee" d="M70 240 H210 Q240 240 240 210 V180 Q240 150 270 150 H356"/>
+              <polygon class="head" fill="#22d3ee" points="382,150 354,136 354,164"/>
+            </g>
+            <!-- سهم ذهبي: يخرج للأعلى -->
+            <g class="arrow" data-order="1" data-dx="0" data-dy="-340" tabindex="0" role="button" aria-label="سهم ذهبي">
+              <path class="shaft" stroke="#fbbf24" d="M90 272 V210 Q90 180 120 180 H170 Q200 180 200 150 V44"/>
+              <polygon class="head" fill="#fbbf24" points="200,18 186,46 214,46"/>
+            </g>
+            <!-- سهم أخضر: يخرج للأسفل -->
+            <g class="arrow" data-order="5" data-dx="0" data-dy="340" tabindex="0" role="button" aria-label="سهم أخضر">
+              <path class="shaft" stroke="#34d399" d="M310 34 V96 Q310 126 280 126 H240 Q210 126 210 156 V256"/>
+              <polygon class="head" fill="#34d399" points="210,282 196,254 224,254"/>
+            </g>
+            <!-- سهم وردي: يخرج لليمين من الأسفل -->
+            <g class="arrow" data-order="3" data-dx="460" data-dy="0" tabindex="0" role="button" aria-label="سهم وردي">
+              <path class="shaft" stroke="#f472b6" d="M52 96 H140 Q170 96 170 126 V216 Q170 246 200 246 H352"/>
+              <polygon class="head" fill="#f472b6" points="378,246 350,232 350,260"/>
+            </g>
+          </svg>
+        </div>
+        <p class="demo-msg" id="demoMsg" role="status" aria-live="polite">من أين تبدأ؟ راقب اتجاه كل سهم…</p>
+        <div class="demo-foot">
+          <div class="progress">
+            <div class="bar"><div class="fill" id="demoFill"></div></div>
+            <div class="lbl" id="demoLbl">حرّرت 0 من 5 أسهم</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="demoReset" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            العب من جديد
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- المميزات -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>لماذا ستعشق فك السهم؟</h2>
+        <p>كل مرحلة عقدة جديدة من الأسهم المتشابكة، وحلّها يحتاج عينًا حادّة وترتيبًا صحيحًا للخطوات.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ic ic-c" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3.5 3.5 0 0 0-2 6.2A3.5 3.5 0 0 0 7 19a3 3 0 0 0 5 2.2V5.4A3 3 0 0 0 9 3Z"/><path d="M15 3a3 3 0 0 1 3 3 3.5 3.5 0 0 1 2 6.2A3.5 3.5 0 0 1 17 19a3 3 0 0 1-5 2.2"/></svg>
+          </div>
+          <h3>تفكير وذكاء</h3>
+          <p>ألغاز مصممة لتشغيل عقلك: حلّل المسارات، توقّع النتائج، واختر خطوتك التالية بذكاء.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ic ic-v" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          </div>
+          <h3>تركيز وهدوء</h3>
+          <p>تجربة لعب هادئة ومريحة تساعدك على التركيز، مثالية لاستراحة قصيرة في أي وقت من اليوم.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ic ic-a" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c6 0 4-6 8-6s2-6 8-6"/><path d="m15 3 5 4-5 4"/></svg>
+          </div>
+          <h3>مسارات متشابكة</h3>
+          <p>أسهم متقاطعة ومتداخلة بطرق ماكرة، وكل سهم ينتظر لحظته ليتحرر في الاتجاه الصحيح.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ic ic-g" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+          </div>
+          <h3>مراحل وتحديات</h3>
+          <p>مراحل مليئة بالتحديات تختبر صبرك ومهارتك، وكل مرحلة تنهيها تفتح بابًا لتحدٍّ أكبر.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- طريقة اللعب -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>كيف تلعب؟</h2>
+        <p>ثلاث خطوات بسيطة… لكن إتقانها هو التحدي الحقيقي.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>راقب التشابك</h3>
+          <p>ادرس اتجاه كل سهم ومساره، وحدّد أيّ الأسهم طريقه خالٍ من العوائق.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>حرّر بالترتيب الصحيح</h3>
+          <p>اضغط السهم الحرّ لينطلق خارج اللوحة، وكل سهم يتحرر يفتح الطريق لغيره.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>فك العقدة كاملة</h3>
+          <p>واصل حتى يختفي آخر سهم من اللوحة، وانتقل إلى المرحلة التالية الأصعب.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التحميل -->
+  <section id="download">
+    <div class="wrap">
+      <div class="cta-panel cta-download reveal">
+        <h2>جاهز لفك أول عقدة؟ 🏹</h2>
+        <p>حمّل لعبة «فك السهم» الآن على جهازك الأندرويد وابدأ رحلتك مع الأسهم المتشابكة والمسارات الذكية.</p>
+        <a class="btn btn-primary" href="https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg>
+          تحميل اللعبة APK
+        </a>
+        <ul class="install-steps">
+          <li><span class="n">1</span> اضغط زر التحميل</li>
+          <li><span class="n">2</span> افتح ملف APK وثبّته</li>
+          <li><span class="n">3</span> العب وحرّر الأسهم</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- تليجرام -->
+  <section id="telegram">
+    <div class="wrap">
+      <div class="cta-panel cta-telegram reveal">
+        <h2>انضم لمجتمع اللاعبين</h2>
+        <p>تابع القناة الرسمية على تليجرام ليصلك جديد اللعبة وتحديثاتها، وشارك حماسك مع بقية اللاعبين.</p>
+        <a class="btn btn-telegram" href="https://t.me/UntangleArrows" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.66 12.7 1.85 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.03 2Z"/></svg>
+          القناة الرسمية على تليجرام
+        </a>
+        <p style="margin:20px auto 0;font-size:.95rem;color:var(--muted)"><span class="latin" dir="ltr">@UntangleArrows</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4"/><path d="M10 4h10v10"/></svg>
+      </span>
+      فك السهم <span class="latin" style="color:var(--muted);font-weight:700">| Untangle Arrows</span>
+    </a>
+    <nav aria-label="روابط سريعة">
+      <a href="#features">المميزات</a>
+      <a href="#how">طريقة اللعب</a>
+      <a href="https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk" rel="noopener">تحميل APK</a>
+      <a href="https://t.me/UntangleArrows" target="_blank" rel="noopener">تليجرام</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> فك السهم — لعبة ألغاز عربية لأندرويد 🏹</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-primary" href="https://github.com/KHALEDALFALLATI/milyar-sahm-privacy/releases/latest/download/milyar-sahm.apk" rel="noopener">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg>
+    حمّل فك السهم الآن
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* سنة التذييل */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== اللغز المصغّر ===== */
+  var arrows = Array.prototype.slice.call(document.querySelectorAll('.arrow'));
+  var msg = document.getElementById('demoMsg');
+  var fill = document.getElementById('demoFill');
+  var lbl = document.getElementById('demoLbl');
+  var next = 1, freed = 0, total = arrows.length;
+  var praise = ['أحسنت! سهم تحرر 🏹','رائع! واصل بنفس الذكاء','ممتاز! العقدة تتفكك','قربت تخلّص! سهم أخير…'];
+
+  function update(){
+    fill.style.width = (freed/total*100) + '%';
+    lbl.textContent = 'حرّرت ' + freed + ' من ' + total + ' أسهم';
+  }
+  function tryArrow(el){
+    if(el.classList.contains('free')) return;
+    var order = parseInt(el.getAttribute('data-order'),10);
+    if(order === next){
+      el.style.transform = 'translate(' + el.getAttribute('data-dx') + 'px,' + el.getAttribute('data-dy') + 'px)';
+      el.classList.add('free');
+      el.removeAttribute('tabindex');
+      freed++; next++; update();
+      if(freed === total){
+        msg.textContent = '🎉 فككت العقدة كاملة! هذا مجرد تذوّق — اللعبة الكاملة بانتظارك.';
+        msg.classList.add('win');
+      } else {
+        msg.textContent = praise[freed-1] || 'أحسنت!';
+        msg.classList.remove('win');
+      }
+    } else {
+      el.classList.remove('shake');
+      void el.getBoundingClientRect();
+      el.classList.add('shake');
+      msg.textContent = 'هذا السهم محاصَر! ابحث عن سهم طريقه خالٍ.';
+      msg.classList.remove('win');
+    }
+  }
+  arrows.forEach(function(el){
+    el.addEventListener('click', function(){ tryArrow(el); });
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tryArrow(el); }
+    });
+  });
+  document.getElementById('demoReset').addEventListener('click', function(){
+    next = 1; freed = 0; update();
+    arrows.forEach(function(el){
+      el.classList.remove('free','shake');
+      el.style.transform = '';
+      el.setAttribute('tabindex','0');
+    });
+    msg.textContent = 'من أين تبدأ؟ راقب اتجاه كل سهم…';
+    msg.classList.remove('win');
+  });
+  update();
+
+  /* ===== ظهور تدريجي عند التمرير ===== */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ===== زر التحميل الثابت على الجوال ===== */
+  var sticky = document.getElementById('stickyCta');
+  var downloadSec = document.getElementById('download');
+  var pastHero = false, atDownload = false;
+  function syncSticky(){
+    sticky.classList.toggle('show', pastHero && !atDownload);
+  }
+  window.addEventListener('scroll', function(){
+    pastHero = window.scrollY > 520;
+    syncSticky();
+  }, {passive:true});
+  if('IntersectionObserver' in window && downloadSec){
+    new IntersectionObserver(function(entries){
+      atDownload = entries[0].isIntersecting;
+      syncSticky();
+    }, {threshold:.25}).observe(downloadSec);
+  }
+})();
+</script>
+</body>
+</html>
